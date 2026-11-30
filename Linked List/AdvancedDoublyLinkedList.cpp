@@ -187,37 +187,38 @@ public:
 
     void AddBetween(int d, int DesiredLocation)
     {
+        Node *Temp = new Node;
+        Node *Curr = First;
+        Node *Prev = nullptr;
+        Temp->data = d;
         if (First == nullptr)
         {
-            cout << "List is empty, can't add between" << endl;
+            cout << "List is empty can't add between" << endl;
+            delete Temp;
             return;
         }
 
         if (First->data == DesiredLocation)
         {
-            cout << "We cannot insert data because it is the first " << endl;
+            cout << "We cannot insert data because it is the first" << endl;
+            delete Temp;
             return;
         }
 
-        Node *Curr = First;
         while (Curr != nullptr && Curr->data != DesiredLocation)
         {
+            Prev = Curr;
             Curr = Curr->Next;
         }
-
         if (Curr == nullptr)
         {
             cout << "No data found" << endl;
+            delete Temp;
             return;
         }
 
-        // Inserting Temp before Curr
-        Node *Temp = new Node;
-        Temp->data = d;
-
-        Node *PrevNode = Curr->Prev;
-        PrevNode->Next = Temp;
-        Temp->Prev = PrevNode;
+        Prev->Next = Temp;
+        Temp->Prev = Prev;
         Temp->Next = Curr;
         Curr->Prev = Temp;
     }
@@ -247,42 +248,36 @@ public:
     {
         Node *Temp = new Node;
         Temp->data = d;
-
-        // If list is empty
-        if (First == nullptr)
-        {
-            First = Last = Temp;
-            return;
-        }
-
-        // If needs to be inserted at the very beginning
-        if (d < First->data)
+        if (First == nullptr || First->data >= d)
         {
             Temp->Next = First;
-            First->Prev = Temp;
+            if (First != nullptr)
+            {
+                First->Prev = Temp;
+            }
+            else
+            {
+                Last = Temp;
+            }
             First = Temp;
             return;
         }
-
-        // Traverse to find the correct insertion point
         Node *Curr = First;
         while (Curr->Next != nullptr && Curr->Next->data < d)
         {
             Curr = Curr->Next;
         }
-
-        // Insert Temp after Curr
         Temp->Next = Curr->Next;
+        Temp->Prev = Curr;
         if (Curr->Next != nullptr)
         {
             Curr->Next->Prev = Temp;
         }
         else
         {
-            Last = Temp; // Inserted at the very end
+            Last = Temp;
         }
         Curr->Next = Temp;
-        Temp->Prev = Curr;
     }
 
     void DisplayForward()

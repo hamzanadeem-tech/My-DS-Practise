@@ -63,7 +63,7 @@ public:
             cout << "Nothing to Delete" << endl;
             return;
         }
-        
+
         if (First->Data == d)
         {
             if (First == Last)
@@ -75,14 +75,14 @@ public:
             }
             else
             {
-                Node* nodeToDelete = First;
+                Node *nodeToDelete = First;
                 First = First->Next;
                 Last->Next = First;
                 delete nodeToDelete;
                 return; // Added return to prevent continuing into the rest of the function
             }
         }
-        
+
         Node *Curr = First;
         Node *Prev = nullptr;
         do
@@ -90,7 +90,7 @@ public:
             Prev = Curr;
             Curr = Curr->Next;
         } while (Curr != First && Curr->Data != d);
-        
+
         if (Curr == First)
         {
             cout << "No data found to delete" << endl;
@@ -134,12 +134,13 @@ public:
 
     void Swap(int d1, int d2)
     {
-        if (First == nullptr) return;
+        if (First == nullptr)
+            return;
 
         Node *Temp = First;
         Node *node1 = nullptr;
         Node *node2 = nullptr;
-        
+
         do
         {
             if (Temp->Data == d1)
@@ -168,7 +169,8 @@ public:
 
     int FindMinimum()
     {
-        if (First == nullptr) return -1; // Fallback
+        if (First == nullptr)
+            return -1; // Fallback
 
         Node *Temp = First;
         int min = Temp->Data;
@@ -180,13 +182,14 @@ public:
             }
             Temp = Temp->Next;
         } while (Temp != First);
-        
+
         return min;
     }
 
     int FindMaximum()
     {
-        if (First == nullptr) return -1; // Fallback
+        if (First == nullptr)
+            return -1; // Fallback
 
         Node *Temp = First;
         int max = Temp->Data;
@@ -198,47 +201,43 @@ public:
             }
             Temp = Temp->Next;
         } while (Temp != First);
-        
+
         return max;
     }
 
     void AddBetween(int d, int DesiredLocation)
     {
+        Node *Temp = new Node;
+        Node *Curr = First;
+        Node *Prev = nullptr;
+        Temp->Data = d;
         if (First == nullptr)
         {
-            cout << "List is empty, can't add between" << endl;
+            cout << "List is empty can't add between" << endl;
+            delete Temp;
             return;
         }
 
         if (First->Data == DesiredLocation)
         {
-            cout << "We cannot insert data because it is the first " << endl;
+            cout << "We cannot insert data because it is the first" << endl;
+            delete Temp;
             return;
         }
 
-        Node *Curr = First->Next;
-        Node *Prev = First;
-        bool found = false;
-        
-        while (Curr != First)
+        do
         {
-            if (Curr->Data == DesiredLocation)
-            {
-                found = true;
-                break;
-            }
             Prev = Curr;
             Curr = Curr->Next;
-        }
-        
-        if (!found)
+        } while (Curr != First && Curr->Data != DesiredLocation);
+
+        if (Curr == First)
         {
-            cout << "No target data found" << endl;
+            cout << "No data found" << endl;
+            delete Temp;
             return;
         }
 
-        Node *Temp = new Node;
-        Temp->Data = d;
         Prev->Next = Temp;
         Temp->Next = Curr;
     }
@@ -250,13 +249,13 @@ public:
             cout << "List is empty" << endl;
             return;
         }
-        
+
         // If there is only 1 node, no sorting is needed
-        if (First->Next == First) 
+        if (First->Next == First)
         {
             return;
         }
-        
+
         for (Node *i = First; i->Next != First; i = i->Next)
         {
             for (Node *j = i->Next; j != First; j = j->Next)
@@ -275,36 +274,28 @@ public:
     {
         Node *Temp = new Node;
         Temp->Data = d;
-
-        // If list is empty
-        if (First == nullptr)
+        if (First == nullptr || First->Data >= d)
         {
-            First = Last = Temp;
-            Last->Next = First;
+            if (First == nullptr)
+            {
+                First = Last = Temp;
+                Last->Next = First;
+            }
+            else
+            {
+                Temp->Next = First;
+                First = Temp;
+                Last->Next = First;
+            }
             return;
         }
-
-        // If needs to be inserted at the very beginning
-        if (d < First->Data)
-        {
-            Temp->Next = First;
-            First = Temp;
-            Last->Next = First;
-            return;
-        }
-
-        // Traverse to find the correct insertion point
         Node *Curr = First;
         while (Curr->Next != First && Curr->Next->Data < d)
         {
             Curr = Curr->Next;
         }
-
-        // Insert Temp after Curr
         Temp->Next = Curr->Next;
         Curr->Next = Temp;
-
-        // If we inserted at the very end, update Last
         if (Curr == Last)
         {
             Last = Temp;
@@ -315,17 +306,17 @@ public:
 int main()
 {
     List myList;
-    
+
     myList.AddNode(30);
     myList.AddNode(40);
     myList.AddNode(92);
     myList.AddNode(87);
     myList.AddNode(25);
     myList.AddNode(73);
-    
+
     cout << "Original List:" << endl;
     myList.Display();
-    
+
     cout << "\nDeleting 25:" << endl;
     myList.Delete(25);
     myList.Display();
@@ -336,7 +327,7 @@ int main()
     cout << "\nSwapping 40 and 87:" << endl;
     myList.Swap(40, 87);
     myList.Display();
-    
+
     cout << "\nMaximum Value: " << myList.FindMaximum() << endl;
     cout << "Minimum Value: " << myList.FindMinimum() << endl;
 
@@ -347,7 +338,7 @@ int main()
     cout << "\nTesting SortedInsert (inserting 34):" << endl;
     myList.SortedInsert(34);
     myList.Display();
-    
+
     cout << "\nTesting AddBetween (insert 50 before 73):" << endl;
     myList.AddBetween(50, 73);
     myList.Display();
