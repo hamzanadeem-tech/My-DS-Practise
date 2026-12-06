@@ -166,6 +166,56 @@ public:
             delete Successor;
         }
     }
+    int FindMin()
+    {
+        if (Root == nullptr)
+        {
+            cout << "Tree is empty" << endl;
+            return -1;
+        }
+        Node *Curr = Root;
+        while (Curr->Left != nullptr)
+        {
+            Curr = Curr->Left;
+        }
+        return Curr->Data;
+    }
+
+    int FindMax()
+    {
+        if (Root == nullptr)
+        {
+            cout << "Tree is empty" << endl;
+            return -1;
+        }
+        Node *Curr = Root;
+        while (Curr->Right != nullptr)
+        {
+            Curr = Curr->Right;
+        }
+        return Curr->Data;
+    }
+
+    bool Search(int d)
+    {
+        Node *Curr = Root;
+        while (Curr != nullptr)
+        {
+            if (Curr->Data == d)
+            {
+                return true;
+            }
+            else if (d > Curr->Data)
+            {
+                Curr = Curr->Right;
+            }
+            else
+            {
+                Curr = Curr->Left;
+            }
+        }
+        return false;
+    }
 };
 
 int main()
@@ -180,6 +230,17 @@ int main()
     tree.Insert(90);
     tree.Insert(85);
     tree.Insert(100);
+    cout << "Minimum: " << tree.FindMin() << endl;
+    cout << "Maximum: " << tree.FindMax() << endl;
+
+    if (tree.Search(85))
+    {
+        cout << "85 found in BST" << endl;
+    }
+    else
+    {
+        cout << "85 not found in BST" << endl;
+    }
     tree.PreOrder(tree.Root);
     cout << endl;
     tree.Delete(90);
