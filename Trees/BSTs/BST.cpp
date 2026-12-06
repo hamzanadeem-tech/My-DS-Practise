@@ -90,6 +90,10 @@ public:
         Node *Parent = nullptr;
         while (Curr != nullptr && Curr->Data != d)
         {
+            if (Curr->Data == d)
+            {
+                break;
+            }
             Parent = Curr;
             if (d > Curr->Data)
             {
