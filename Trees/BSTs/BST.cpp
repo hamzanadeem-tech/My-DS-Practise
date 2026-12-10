@@ -149,6 +149,8 @@ public:
             else
                 Parent->Right = Curr->Left;
         }
+
+        // INORDER SUCCESSOR
         else
         {
             Node *SP = Curr;
@@ -169,6 +171,35 @@ public:
             }
             delete Successor;
         }
+        // INORDER PREDECCESSOR
+        // else
+        // {
+        //     Node *PP = Curr; // Predecessor Parent
+        //     Node *Predecessor = PP->Left;
+            
+        //     // Find the largest node in the left subtree
+        //     while (Predecessor->Right != nullptr)
+        //     {
+        //         PP = Predecessor;
+        //         Predecessor = Predecessor->Right;
+        //     }
+            
+        //     // Copy predecessor's data to the current node
+        //     Curr->Data = Predecessor->Data;
+            
+        //     // Re-link the predecessor's left child (if any) to its parent
+        //     if (PP->Right == Predecessor)
+        //     {
+        //         PP->Right = Predecessor->Left;
+        //     }
+        //     else
+        //     {
+        //         // Executes if Predecessor was the immediate left child of Curr
+        //         PP->Left = Predecessor->Left;
+        //     }
+            
+        //     delete Predecessor;
+        // }
     }
     int FindMin()
     {
